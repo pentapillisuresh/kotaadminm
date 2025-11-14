@@ -41,7 +41,7 @@ const CitizenManagement = () => {
   const fetchCitizens = async () => {
     try {
       setLoading(true);
-      const res = await axios.get("http://localhost:5000/api/citizen");
+      const res = await axios.get("https://kotamangementbackend.onrender.com/api/citizen");
       setCitizens(res.data.data || []);
       setLoading(false);
     } catch (err) {
@@ -65,7 +65,7 @@ const CitizenManagement = () => {
       }
       if (filterState) params.state = filterState;
 
-      const res = await axios.get("http://localhost:5000/api/citizen/search", {
+      const res = await axios.get("https://kotamangementbackend.onrender.com/api/citizen/search", {
         params
       });
       setCitizens(res.data.data || []);
@@ -101,7 +101,7 @@ const CitizenManagement = () => {
   const deleteCitizen = async (id) => {
     if (window.confirm("Are you sure you want to delete this citizen record?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/citizen/${id}`);
+        await axios.delete(`https://kotamangementbackend.onrender.com/api/citizen/${id}`);
         fetchCitizens(); // Refresh the list
       } catch (err) {
         console.error("Delete failed:", err);
@@ -120,10 +120,10 @@ const CitizenManagement = () => {
 
   const testImageUrl = (citizen) => {
     if (citizen.photo && citizen.photo.filename) {
-      const imageUrl = `http://localhost:5000/uploads/${citizen.photo.filename}`;
+      const imageUrl = `https://kotamangementbackend.onrender.com/uploads/${citizen.photo.filename}`;
       console.log(`Testing image URL for ${citizen.name}:`, imageUrl);
       setDebugInfo(`Image URL: ${imageUrl}`);
-      
+
       // Test if image loads
       const img = new Image();
       img.onload = () => console.log(`Image loaded successfully: ${imageUrl}`);
@@ -195,8 +195,8 @@ const CitizenManagement = () => {
                   <Button variant="outline-secondary" onClick={handleReset}>
                     Reset
                   </Button>
-                  <Button 
-                    variant="outline-info" 
+                  <Button
+                    variant="outline-info"
                     className="ms-2"
                     onClick={() => {
                       if (citizens.length > 0) {
@@ -266,8 +266,8 @@ const CitizenManagement = () => {
                             <div className="d-flex align-items-center">
                               <div className="citizen-avatar">
                                 {citizen.photo && !imageErrors[citizen._id] ? (
-                                  <img 
-                                    src={`http://localhost:5000/uploads/${citizen.photo.filename}`} 
+                                  <img
+                                    src={`https://kotamangementbackend.onrender.com/uploads/${citizen.photo.filename}`}
                                     alt={citizen.name}
                                     className="avatar-img"
                                     onError={() => handleImageError(citizen._id, 'avatar')}
@@ -393,8 +393,8 @@ const CitizenManagement = () => {
                                           <strong>Photo</strong>
                                           <div className="mt-2">
                                             {!imageErrors[citizen._id] ? (
-                                              <img 
-                                                src={`http://localhost:5000/uploads/${citizen.photo.filename}`} 
+                                              <img
+                                                src={`https://kotamangementbackend.onrender.com/uploads/${citizen.photo.filename}`}
                                                 alt={citizen.name}
                                                 className="detail-photo"
                                                 onError={() => handleImageError(citizen._id, 'detail')}

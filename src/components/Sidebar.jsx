@@ -1,6 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaTachometerAlt, FaUsers, FaChartLine, FaCog, FaSignOutAlt, FaBars, FaTimes } from 'react-icons/fa';
+import { 
+  FaTachometerAlt, 
+  FaUsers, 
+  FaChartLine, 
+  FaCog, 
+  FaSignOutAlt, 
+  FaBars, 
+  FaTimes,
+  FaUserFriends 
+} from 'react-icons/fa';
 import './Sidebar.css';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
@@ -36,6 +45,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               <span>NGO Management</span>
             </Link>
           </li>
+          {/* Add Citizen Management */}
+          <li className={`sidebar-item ${activeItem === 'citizens' ? 'active' : ''}`}>
+            <Link to="/citizens" className="sidebar-link" onClick={() => handleItemClick('citizens')}>
+              <FaUserFriends className="sidebar-icon" />
+              <span>Citizen Management</span>
+            </Link>
+          </li>
           <li className={`sidebar-item ${activeItem === 'analytics' ? 'active' : ''}`}>
             <Link to="/" className="sidebar-link" onClick={() => handleItemClick('analytics')}>
               <FaChartLine className="sidebar-icon" />
@@ -53,10 +69,15 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         <div className="sidebar-divider"></div>
         
         <div className="sidebar-footer">
-          <Link to="/" className="sidebar-link">
-            <FaSignOutAlt className="sidebar-icon" />
-            <span>Logout</span>
-          </Link>
+        <Link 
+  to="/admin-login" 
+  className="sidebar-link"
+  onClick={() => localStorage.removeItem("adminLoggedIn")}
+>
+  <FaSignOutAlt className="sidebar-icon" />
+  <span>Logout</span>
+</Link>
+
         </div>
       </div>
 
